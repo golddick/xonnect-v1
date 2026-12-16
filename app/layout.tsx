@@ -1,0 +1,131 @@
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import type { Metadata } from "next";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
+import Script from "next/script";
+import { SessionProvider } from "next-auth/react";
+import { ThemeProvider } from "@/components/theme-provider";
+import "./globals.css";
+import { Toaster } from "sonner";
+
+
+
+export const metadata: Metadata = {
+  title: "XONNECT ",
+  description:
+    " A pay on demand Event Streaming platform for Organizations & Fans.",
+  generator: "Next.js",
+  keywords: [
+    "Xonnect",
+    "streaming",
+    "creators",
+    "fans",
+    "organization",
+    "event streaming",
+    "live streaming",
+    "Premium Streaming",
+    "events",
+    "collaboration",
+    "fullstack developer",
+  ],
+  authors: [{ name: "Gold Dick" }],
+  creator: "Gold Dick",
+  publisher: "Xonnect",
+  openGraph: {
+    title: "Xonnect",
+    description: "A pay on demand Event Streaming platform",
+    url: "https://xonnect.net",
+    siteName: "Xonnect",
+    images: [
+      {
+        url: "https://xonnect.net/xonnect-logo.png",
+        width: 1200,
+        height: 630,
+        alt: "Xonnect Logo",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "A pay on demand Event Streaming platform for Organizations & Fans",
+    description: "Xonnect · Watch. Belong",
+    images: ["https://xonnect.net/xonnect-logo.png"],
+    creator: "@xonnecthq",
+  },
+  icons: {
+    icon: "/xonnect-logo.png",
+  },
+  metadataBase: new URL("https://xonnect.net"),
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html
+      lang="en"
+      className={`${GeistSans.variable} ${GeistMono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Fonts */}
+        <style>{`
+          html {
+            font-family: ${GeistSans.style.fontFamily};
+            --font-sans: var(--font-geist-sans);
+            --font-mono: var(--font-geist-mono);
+          }
+        `}</style>
+
+        {/* Structured Data */}
+        <Script
+          id="xonnect-schema"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: "Xonnect",
+              url: "https://xonnect.net",
+              logo: "https://xonnect.net/xonnect-logo.png",
+              founder: {
+                "@type": "Person",
+                name: "Gold Dick",
+                jobTitle: "Founder & Fullstack Developer",
+              },
+              sameAs: ["https://github.com/golddick"],
+            }),
+          }}
+        />
+        <link rel="canonical" href="https://www.xonnect.net" />
+        <meta name="robots" content="index, follow" />
+      </head>
+
+      <body className="" suppressHydrationWarning>
+        <main>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="dark"
+            enableSystem
+            disableTransitionOnChange
+          >
+            <SessionProvider>
+
+              {children}
+            </SessionProvider>
+          </ThemeProvider>
+        </main>
+        <SpeedInsights />
+        <Toaster theme="light" position="bottom-center" />
+      </body>
+    </html>
+  );
+}
+
+
+
+
+
+

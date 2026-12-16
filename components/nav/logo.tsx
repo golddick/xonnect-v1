@@ -1,0 +1,19 @@
+'use client';
+
+import React from 'react';
+import Image from 'next/image';
+
+const Logo = () => {
+  return (
+    <div className="relative flex w-[40px] h-[40px]  rounded-lg  overflow-hidden ">
+      <Image
+        src="/xonnect-logo.png"
+        alt="xonnect Logo"
+        fill
+        className=" object-cover absolute"
+      />
+    </div>
+  );
+};
+
+export default Logo;

@@ -1,0 +1,85 @@
+import { NextResponse } from "next/server"
+import { auth } from "@/lib/auth/auth"
+import { prisma } from "@/lib/db/prisma"
+import { CreatorEventTicketAccessType, Role, SuperAdminSettingSection } from "@/lib/generated/prisma"
+import { normalizeRevenueSettings } from "@/lib/superadmin-settings"
+
+function normalizeEmail(email: string | null | undefined): string | undefined {
+  return typeof email === "string" ? email.toLowerCase().trim() : undefined
+}
+
+export async function GET() {
+  try {
+    const session = await auth()
+    if (!session?.user?.email || session.user.role !== Role.CREATOR) {
+      return NextResponse.json({ message: "Unauthorized" }, { status: 401 })
+    }
+
+    const normalizedEmail = normalizeEmail(session.user.email)
+    if (typeof normalizedEmail !== "string") {
+      return NextResponse.json({ message: "Unauthorized" }, { status: 401 })
+    }
+
+    const email: string = normalizedEmail
+    const creator = await prisma.creator.findFirst({
+      where: { profile: { email } },
+      select: { id: true },
+    })
+
+    if (!creator) {
+      return NextResponse.json({ message: "Creator profile not found" }, { status: 404 })
+    }
+
+    const [videoPurchases, ticketPurchases, pendingPayoutsRows, payoutSettings] = await Promise.all([
+      prisma.creatorVideoPurchase.findMany({
+        where: { creatorId: creator.id, status: "COMPLETED" },
+        select: { revenue: true },
+      }),
+      prisma.creatorEventTicketPurchase.findMany({
+        where: { ticket: { event: { creatorId: creator.id } }, status: "COMPLETED" },
+        select: {
+          revenue: true,
+          ticket: {
+            select: { access: true },
+          },
+        },
+      }),
+      prisma.creatorPayoutRequest.findMany({
+        where: { creatorId: creator.id, status: { in: ["pending", "processing"] } },
+        select: { amount: true },
+      }),
+      prisma.superAdminSetting.findFirst({
+        where: { section: SuperAdminSettingSection.REVENUE },
+        select: { minimumPayoutAmount: true },
+      }),
+    ])
+
+    const videoRevenue = videoPurchases.reduce((sum, row) => sum + Number(row.revenue ?? 0), 0)
+    const streamRevenue = ticketPurchases
+      .filter((row) => row.ticket?.access === CreatorEventTicketAccessType.STREAM)
+      .reduce((sum, row) => sum + Number(row.revenue ?? 0), 0)
+    const venueRevenue = ticketPurchases
+      .filter((row) => row.ticket?.access === CreatorEventTicketAccessType.VENUE)
+      .reduce((sum, row) => sum + Number(row.revenue ?? 0), 0)
+    const pendingPayouts = pendingPayoutsRows.reduce((sum, row) => sum + Number(row.amount ?? 0), 0)
+
+    const totalRevenue = videoRevenue + streamRevenue + venueRevenue
+    const minimumPayoutAmount = normalizeRevenueSettings(payoutSettings).minimumPayoutAmount
+    const availableForPayout = Math.max(totalRevenue - pendingPayouts, 0)
+
+    return NextResponse.json({
+      summary: {
+        totalRevenue,
+        streamRevenue,
+        venueRevenue,
+        videoRevenue,
+        availableForPayout,
+        pendingPayouts,
+        minimumPayoutAmount,
+      },
+    })
+  } catch (error) {
+    console.error("Creator monetization summary error:", error)
+    return NextResponse.json({ message: "Failed to load monetization summary" }, { status: 500 })
+  }
+}

@@ -1,0 +1,236 @@
+"use client"
+
+import { motion } from "framer-motion"
+import { Card, CardContent } from "@/components/ui/card"
+import { Shield, Eye, Lock, Users, Database, Globe } from "lucide-react"
+
+export default function PrivacyPage() {
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+
+      {/* Hero Section */}
+
+     <section className="relative hero-grid pt-32 pb-8 px-6 md:px-8 overflow-hidden">
+        <div className="relative z-10 max-w-4xl mx-auto text-center">
+          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
+            <div className="inline-flex items-center space-x-2 bg-red-600/20 border border-red-600/30 text-red-400 px-6 py-3 rounded-full text-sm font-medium backdrop-blur-sm mb-8">
+              <span>Xonnect Privacy</span>
+            </div>
+
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-black mb-6 leading-tight">
+              <span className="bg-gradient-to-r from-foreground via-muted-foreground to-foreground bg-clip-text text-transparent">
+                Privacy Policy
+              </span>
+            </h1>
+
+            <p className="text-sm text-muted-foreground">Last updated: Febuary,  2025 (under review)</p>
+          </motion.div>
+        </div>
+      </section>
+
+
+
+     
+
+      {/* Privacy Policy Content */}
+      <section className="py-10 lg:py-20">
+        <div className="max-w-4xl mx-auto px-6 md:px-8">
+              <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+
+         
+          <div className="prose prose-lg max-w-none">
+            <Card className="mb-8 bg-card text-card-foreground border-border">
+              <CardContent className="p-8 flex flex-col items-center w-full justify-center">
+                <h2 className="text-2xl font-bold mb-4 flex items-center gap-3 text-foreground">
+                  <Database className="w-6 h-6 text-red-600" />
+                  Information We Collect
+                </h2>
+                <div className="space-y-4 text-muted-foreground">
+                  <div>
+                    <h3 className="text-lg font-semibold mb-2 text-foreground">Account Information</h3>
+                    <p>
+                      When you create an account, we collect your name, email address, username, and profile information
+                      you choose to provide.
+                    </p>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold mb-2 text-foreground">Content and Communications</h3>
+                    <p>
+                      We collect the content you create, share, and communicate through our platform, including posts,
+                      messages, comments, and media files.
+                    </p>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold mb-2 text-foreground">Usage Information</h3>
+                    <p>
+                      We automatically collect information about how you use our services, including your interactions,
+                      preferences, and technical data like IP address and device information.
+                    </p>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold mb-2 text-foreground">Payment Information</h3>
+                    <p>
+                      For paid services, we collect billing information through secure third-party payment processors.
+                      We don't store your full payment card details.
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="mb-8 bg-card border-border">
+              <CardContent className="p-8 flex flex-col items-center w-full justify-center">
+                <h2 className="text-2xl font-bold mb-4 flex items-center gap-3 text-foreground">
+                  <Globe className="w-6 h-6 text-red-600" />
+                  How We Use Your Information
+                </h2>
+                <div className="space-y-4 text-muted-foreground">
+                  <div>
+                    <h3 className="text-lg font-semibold mb-2 text-foreground">Provide Our Services</h3>
+                    <p>
+                      We use your information to operate, maintain, and improve Xonnect's features and functionality.
+                    </p>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold mb-2 text-foreground">Personalization</h3>
+                    <p>
+                      We personalize your experience by showing relevant content, communities, and recommendations based
+                      on your interests and activity.
+                    </p>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold mb-2 text-foreground">Communication</h3>
+                    <p>
+                      We use your contact information to send important updates, notifications, and respond to your
+                      inquiries.
+                    </p>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold mb-2 text-foreground">Safety and Security</h3>
+                    <p>
+                      We use your information to protect our platform, prevent abuse, and ensure the safety of our
+                      community.
+                    </p>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold mb-2 text-foreground">Analytics and Improvement</h3>
+                    <p>We analyze usage patterns to understand how our services are used and to make improvements.</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="mb-8 bg-card border-border ">
+              <CardContent className="p-8 flex flex-col items-center w-full justify-center">
+                <h2 className="text-2xl font-bold mb-4 text-foreground">Information Sharing</h2>
+                <div className="space-y-4 text-muted-foreground">
+                  <p>
+                    We don't sell your personal information. We may share your information in these limited
+                    circumstances:
+                  </p>
+                  <ul className="list-disc pl-6 space-y-2">
+                    <li>
+                      <strong className="text-foreground">With your consent:</strong> When you explicitly agree to share
+                      information with third parties.
+                    </li>
+                    <li>
+                      <strong className="text-foreground">Service providers:</strong> With trusted partners who help us
+                      operate our services, under strict confidentiality agreements.
+                    </li>
+                    <li>
+                      <strong className="text-foreground">Legal requirements:</strong> When required by law, court order, or
+                      to protect rights and safety.
+                    </li>
+                    <li>
+                      <strong className="text-foreground">Business transfers:</strong> In connection with mergers,
+                      acquisitions, or asset sales, with appropriate protections.
+                    </li>
+                    <li>
+                      <strong className="text-foreground">Public content:</strong> Content you choose to make public is
+                      visible to other users and may be indexed by search engines.
+                    </li>
+                  </ul>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="mb-8 bg-card border-border">
+              <CardContent className="p-8 flex flex-col items-center w-full justify-center">
+                <h2 className="text-2xl font-bold mb-4 text-foreground">Data Security</h2>
+                <div className="space-y-4 text-muted-foreground">
+                  <p>We implement comprehensive security measures to protect your information:</p>
+                  <ul className="list-disc pl-6 space-y-2">
+                    <li>End-to-end encryption for sensitive communications</li>
+                    <li>Regular security audits and penetration testing</li>
+                    <li>Secure data centers with physical and digital access controls</li>
+                    <li>Employee training on data protection and privacy</li>
+                    <li>Incident response procedures for potential security breaches</li>
+                  </ul>
+                  <p className="mt-4">
+                    While we use industry-standard security measures, no system is 100% secure. We encourage you to use
+                    strong passwords.
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="mb-8 bg-card border-border">
+              <CardContent className="p-8 flex flex-col items-center w-full justify-center">
+                <h2 className="text-2xl font-bold mb-4 text-foreground">Your Rights and Choices</h2>
+                <div className="space-y-4 text-muted-foreground">
+                  <p>You have several rights regarding your personal information:</p>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div>
+                      <h3 className="font-semibold mb-2 text-foreground">Access and Portability</h3>
+                      <p className="text-sm">Request a copy of your personal data in a portable format.</p>
+                    </div>
+                    <div>
+                      <h3 className="font-semibold mb-2 text-foreground">Correction</h3>
+                      <p className="text-sm">Update or correct inaccurate personal information.</p>
+                    </div>
+                    <div>
+                      <h3 className="font-semibold mb-2 text-foreground">Deletion</h3>
+                      <p className="text-sm">Request deletion of your personal data, subject to legal requirements.</p>
+                    </div>
+                    <div>
+                      <h3 className="font-semibold mb-2 text-foreground">Restriction</h3>
+                      <p className="text-sm">Limit how we process your personal information.</p>
+                    </div>
+                  </div>
+                  <p className="mt-4">
+                    To exercise these rights, contact us at hrxonnet@gmail.com. We'll respond within 3 days.
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+
+          {/* <Card className="mb-8 bg-card border-border">
+              <CardContent className="p-8 foreground">
+                <h2 className="text-2xl font-bold mb-4 text-foreground">Contact Us</h2>
+                <div className="space-y-4 text-muted-foreground">
+                  <p>If you have questions about this privacy policy or our data practices, please contact us:</p>
+                  <div className="bg-muted p-4 rounded-lg border border-border">
+                    <p>
+                      <strong className="text-foreground">Email:</strong> hrxonnet@gmail.com
+                    </p>
+                    <p>
+                      <strong className="text-foreground">Address:</strong> Nigeria
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card> */}
+
+          </div>
+           </motion.div>
+        </div>
+      </section>
+    </div>
+  )
+}
