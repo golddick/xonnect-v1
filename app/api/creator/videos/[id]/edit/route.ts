@@ -19,8 +19,9 @@ function parseStringArray(value: unknown): string[] {
 
 export async function PUT(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  const { id } = await params
   try {
     const session = await auth()
     const role = session?.user?.role
@@ -67,7 +68,7 @@ export async function PUT(
     }
 
     const video = await prisma.creatorVideo.findFirst({
-      where: { id: params.id, creatorId: creator.id },
+      where: { id, creatorId: creator.id },
       select: { id: true, folderId: true, packageName: true },
     })
 
@@ -106,7 +107,7 @@ export async function PUT(
       }
 
       return tx.creatorVideo.update({
-        where: { id: params.id },
+        where: { id },
         data: {
           title: nextTitle,
           description: body.description ?? null,
@@ -167,8 +168,9 @@ export async function PUT(
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  const { id } = await params
   try {
     const session = await auth()
     const role = session?.user?.role
@@ -188,7 +190,7 @@ export async function DELETE(
     }
 
     const video = await prisma.creatorVideo.findFirst({
-      where: { id: params.id, creatorId: creator.id },
+      where: { id, creatorId: creator.id },
       select: { id: true },
     })
 

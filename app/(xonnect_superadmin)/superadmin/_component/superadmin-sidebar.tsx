@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { motion } from "framer-motion"
+import { signOut } from "next-auth/react"
 import {
   LayoutDashboard,
   Users,
@@ -21,9 +22,21 @@ import {
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
-const SuperAdminSidebar = () => {
+type SuperAdminSidebarProps = {
+  adminName: string | null
+  adminEmail: string
+}
+
+const SuperAdminSidebar = ({ adminName, adminEmail }: SuperAdminSidebarProps) => {
   const [collapsed, setCollapsed] = useState(false)
   const pathname = usePathname()
+  const displayName = adminName?.trim() || adminEmail.split("@")[0] || "Super Admin"
+  const initials = displayName
+    .split(/\s+/)
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase()
 
   const menuItems = [
     {
@@ -97,11 +110,11 @@ const SuperAdminSidebar = () => {
         <div className="p-6 border-b border-border">
           <div className="flex items-center space-x-3">
             <div className="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center">
-              <span className="text-foreground font-semibold">SA</span>
+              <span className="text-foreground font-semibold">{initials}</span>
             </div>
             <div>
-              <p className="font-semibold">Super Admin</p>
-              <p className="text-muted-foreground text-sm">admin@xonnect.com</p>
+              <p className="font-semibold">{displayName}</p>
+              <p className="text-muted-foreground text-sm">{adminEmail}</p>
             </div>
           </div>
         </div>
@@ -130,7 +143,11 @@ const SuperAdminSidebar = () => {
 
       {/* Footer */}
       <div className="p-4 border-t border-border">
-        <button className="flex items-center space-x-3 px-4 py-3 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-all duration-200 w-full">
+        <button
+          type="button"
+          onClick={() => void signOut({ callbackUrl: "/admin/login" })}
+          className="flex items-center space-x-3 px-4 py-3 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-all duration-200 w-full"
+        >
           <LogOut className="w-5 h-5" />
           {!collapsed && <span className="font-medium">Logout</span>}
         </button>

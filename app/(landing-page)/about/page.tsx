@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
   Heart, Shield, Globe, Zap, Users, Tv, Eye, Target, Award, ArrowRight,
-  Play, TrendingUp, DollarSign, Star, ShieldQuestion
+  Play, DollarSign, Star, ShieldQuestion
 } from "lucide-react"
 import Link from "next/link"
 import HeroSection2 from "@/app/(landing-page)/_component/heroSection";
@@ -20,62 +20,36 @@ const team = [
 
 // ─── Values ───────────────────────────────────────────────────────────────────
 const values = [
-  { icon: Heart, title: "Creator First", desc: "Every feature we build starts with one question: does this help creators earn more and reach further?" },
+  { icon: Heart, title: "Creator First", desc: "Every feature we build starts with one question: does this help creators grow and reach further?" },
   { icon: Eye, title: "Radical Access", desc: "Geography should never be a barrier. We believe every fan deserves a front-row seat, anywhere on earth." },
   { icon: Shield, title: "Trust & Safety", desc: "Secure payments, encrypted streams, and transparent policies — because trust is the foundation of everything." },
   { icon: Zap, title: "Real-Time Magic", desc: "We obsess over latency, quality, and reliability so that live truly feels live — not a replay." },
   { icon: Globe, title: "Global Community", desc: "120K+ viewers across 60+ countries. We celebrate diversity and build bridges between cultures." },
-  { icon: DollarSign, title: "Fair Economics", desc: "Creators keep up to 70% of every sale. We grow when you grow — that's the only model that makes sense." },
+  { icon: DollarSign, title: "Fair Economics", desc: "Creators keep a generous share of every sale. We grow when you grow — that's the only model that makes sense." },
 ]
 
 // ─── Milestones ───────────────────────────────────────────────────────────────
 const milestones = [
-  { year: "2024", title: "The Idea", desc: "Founders missed a sold-out concerts and asked: why can't the world watch this live?" },
+  { year: "2024", title: "The Idea", desc: "Founders missed a concerts due to distance and asked: why can't the world watch this live?" },
   { year: "2025", title: "First Build", desc: "Beta launched at a Fola Event in UI Hosted by GTB." },
-  // { year: "2026", title: "Growth", desc: "Crossed 50K active users, $500K paid out to creators, expanded to 30 countries." }
+  // { year: "2026", title: "Growth", desc: "Reached more viewers, supported more creators, and expanded to new countries." }
 ]
 
-// ─── Stats ────────────────────────────────────────────────────────────────────
-const stats = [
-  { value: "20K+", label: "Active Viewers" },
-  { value: "$1M+", label: "Paid to Creators" },
-  { value: "8K+", label: "Streams Hosted" },
-  { value: "60+", label: "Countries" },
-]
 
 export default function AboutPage() {
   return (
 
-    <div className="min-h-screen bg-background max-w-[1480px] mx-auto text-foreground overflow-x-hidden">
+    <div className="min-h-screen bg-background mx-auto text-foreground overflow-x-hidden">
 
       {/* ── Hero ── */}
 
-      <HeroSection2
-          title="  Built for the Ones Left Outside."
-          ICON={<ShieldQuestion className="w-5 h-5 text-red-600" />}
+      <div className="hero-grid">
+        <HeroSection2
+          title="Built for the Ones Left Outside."
           iconTitle="Our Story "
-      /> 
+          showBackgroundEffects={false}
+        />
 
-
-
-      {/* ── Stats Bar ── */}
-      {/* <section className=" bg-card/50 py-8 px-4 sm:px-6 md:px-8">
-        <div className="w-full grid grid-cols-2 md:grid-cols-4 gap-6 md:divide-x divide-border">
-          {stats.map((s, i) => (
-            <motion.div
-              key={s.label}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.08 }}
-              className="flex flex-col items-center text-center px-4"
-            >
-              <span className="text-3xl font-black text-foreground">{s.value}</span>
-              <span className="text-xs text-muted-foreground mt-1">{s.label}</span>
-            </motion.div>
-          ))}
-        </div>
-      </section> */}
 
       {/* ── The Problem We Solve ── */}
       <section className="py-20 px-4 sm:px-6 md:px-8">
@@ -89,7 +63,8 @@ export default function AboutPage() {
           >
             <Badge variant="destructive">The Problem</Badge>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black leading-tight">
-              Great Events Shouldn't<br />Have a <span className="text-red-500">Zip Code.</span>
+              Great Events Shouldn't<br />Have a{" "}
+              <span className="inline-block bg-red-600 px-2 py-1 text-white">Zip Code.</span>
             </h2>
             <p className="text-muted-foreground text-lg leading-relaxed">
               Every year, millions of fans miss out on concerts, tournaments, masterclasses, and live events 
@@ -106,7 +81,7 @@ export default function AboutPage() {
               </div>
               <div>
                 <p className="font-semibold text-foreground">Our Mission</p>
-                <p className="text-sm text-muted-foreground">Make every live experience accessible to everyone, everywhere.</p>
+                <p className="text-sm text-muted-foreground">Make every live experience accessible to everyone.</p>
               </div>
             </div>
           </motion.div>
@@ -116,13 +91,12 @@ export default function AboutPage() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="grid grid-cols-2 gap-4"
+            className="grid grid-cols-1 hidden lg:grid gap-4 lg:-translate-y-10"
           >
             {[
               { icon: Users, label: "For Viewers", desc: "Watch any event, anywhere, on any device. Pay only for what you love." },
-              { icon: Tv, label: "For Creators", desc: "Go live in minutes. Set your price. Keep 70% of every sale." },
-              { icon: Globe, label: "Global Reach", desc: "Your audience isn't limited to your city — it's the entire world." },
-              { icon: TrendingUp, label: "Real Earnings", desc: "Transparent payouts, real-time analytics, zero hidden fees." },
+              { icon: Tv, label: "For Creators", desc: "Go live in minutes. Set your price. Keep a strong share of every sale." },
+              { icon: Globe, label: "Global Reach", desc: "Your audience isn't limited to your city it's the entire world." },
             ].map((item, i) => (
               <motion.div
                 key={item.label}
@@ -130,7 +104,9 @@ export default function AboutPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="bg-card border border-border rounded-2xl p-5 space-y-3"
+                className={`w-full max-w-[260px] space-y-3 rounded-2xl border border-border bg-card p-5 ${
+                  i === 1 ? "lg:mr-[88px]" : "lg:ml-auto"
+                }`}
               >
                 <div className="w-10 h-10 bg-red-600/15 rounded-xl flex items-center justify-center">
                   <item.icon className="w-5 h-5 text-red-500" />
@@ -142,9 +118,10 @@ export default function AboutPage() {
           </motion.div>
         </div>
       </section>
+      </div>
 
       {/* ── Our Values ── */}
-      <section className="py-20 px-4 sm:px-6 md:px-8 bg-card/30">
+      <section className="py-20 px-4 sm:px-6 md:px-8 bg-card">
         <div className="w-full">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -155,28 +132,47 @@ export default function AboutPage() {
             <Badge variant="destructive" className="mb-4">What We Stand For</Badge>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-foreground mb-4">Our Core Values</h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Six principles that guide every decision we make — from product features to creator policies.
+              Six principles that guide every decision we make from product features to creator policies.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {values.map((v, i) => (
-              <motion.div
-                key={v.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.08 }}
-                className="bg-card border border-border rounded-2xl p-6 space-y-4 hover:border-red-500/40 transition-colors"
-              >
-                <div className="w-12 h-12 bg-red-600/15 rounded-xl flex items-center justify-center">
-                  <v.icon className="w-6 h-6 text-red-500" />
-                </div>
-                <h3 className="font-bold text-foreground text-lg">{v.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{v.desc}</p>
-              </motion.div>
-            ))}
+          <div>
+
+            <div className="flex items-center gap-3 mb-8">
+              <div className="h-px flex-1 bg-border" />
+              <span className="text-sm font-bold uppercase tracking-widest text-red-500 px-3">For Our Users</span>
+              <div className="h-px flex-1 bg-card" />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                      {values.map((v, i) => (
+                        <motion.div
+                          key={v.title}
+                          initial={{ opacity: 0, y: 24 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 0.4, delay: i * 0.08 }}
+                          className="bg-primary border border-border rounded-2xl p-6 space-y-4 hover:border-red-500/40 transition-colors"
+                        >
+                          <div className="w-12 h-12 bg-red-600/15 rounded-xl flex items-center justify-center">
+                            <v.icon className="w-6 h-6 text-red-500" />
+                          </div>
+                          <h3 className="font-bold text-foreground text-lg">{v.title}</h3>
+                          <p className="text-sm text-muted-foreground leading-relaxed">{v.desc}</p>
+                        </motion.div>
+                      ))}
+                    </div>
           </div>
+         
+            <div className=" w-full flex flex-col gap-4 items-center justify-center mt-6">
+              <Button className=" flex w-[240px] bg-lightred"> 
+                <span className=" flex items-center gap-4"> Start Creating <ArrowRight/> </span>
+              </Button>
+              <Button className=" btn-fixed-black border border-border flex w-[240px] bg-muted"> 
+                <span className=" flex items-center gap-4"> Watch Events <ArrowRight/> </span>
+              </Button>
+            </div>
+
         </div>
       </section>
 
@@ -223,56 +219,17 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── Team ── */}
-      {/* <section className="py-20 px-4 sm:px-6 md:px-8 bg-card/30">
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-14"
-          >
-            <Badge variant="destructive" className="mb-4">The Team</Badge>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-foreground mb-4">People Behind Xonnect</h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              A small, passionate team obsessed with live experiences, creator economics, and global connection.
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {team.map((member, i) => (
-              <motion.div
-                key={member.name}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="bg-card border border-border rounded-2xl p-6 text-center space-y-4 hover:border-red-500/40 transition-colors"
-              >
-                <div className="w-16 h-16 rounded-full bg-red-600/20 border-2 border-red-500/30 flex items-center justify-center mx-auto">
-                  <span className="text-red-400 font-black text-lg">{member.avatar}</span>
-                </div>
-                <div>
-                  <h3 className="font-bold text-foreground">{member.name}</h3>
-                  <p className="text-xs text-red-500 font-semibold mt-1">{member.role}</p>
-                </div>
-                <p className="text-xs text-muted-foreground leading-relaxed">{member.bio}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section> */}
-
       {/* ── Final CTA ── */}
        <section className="relative py-24 px-4 sm:px-6 md:px-8 overflow-hidden">
-      {/* Ambient blurred glow behind the card */}
-      {/* <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-red-600/10 rounded-full blur-3xl pointer-events-none" /> */}
-
+     
       {/* The visible card — radius + background live HERE */}
-      <div className="relative z-10 max-w-7xl mx-auto overflow-hidden rounded-t-lg rounded-br-lg rounded-bl-full border border-red-700/20 bg-background/40 backdrop-blur-sm">
-        {/* Gradient overlay — clipped by parent's rounded corners */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-red-700/20 via-background to-background" />
-
+      <div
+        className="relative z-10 overflow-hidden rounded-3xl border border-border backdrop-blur-sm"
+        style={{
+          background:
+            "linear-gradient(63.88deg, hsl(var(--background)) 34.37%, hsl(var(--destructive)) 448.39%, hsl(var(--destructive)) 493.75%)",
+        }}
+      >
         {/* Content */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -286,14 +243,20 @@ export default function AboutPage() {
           </Badge>
 
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-foreground mb-6 leading-tight">
-            Be Part of
+            Be Part of What's 
             <br />
-            What's Next.
+            Next.
           </h2>
 
-          <p className="text-muted-foreground text-lg mb-10 max-w-xl mx-auto">
-            Whether you're a creator ready to monetize your passion or a viewer
-            hungry for authentic live experiences — Xonnect is your home.
+          <p className="text-muted-foreground text-lg mb-10 max-w-2xl mx-auto">
+            Whether you&apos;re a creator ready to monetize your passion or a viewer
+            hungry for authentic live experiences,{" "}
+             <Badge variant="destructive" className="mb-6 inline-block">
+            Xonnect is your home.
+          </Badge>
+            {/* <span className="inline-block bg-red-600 px-1 mt-1 rounded-xl py-1 text-white">
+              Xonnect is your home.
+            </span> */}
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

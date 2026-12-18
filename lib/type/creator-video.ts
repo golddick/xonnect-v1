@@ -43,11 +43,14 @@ export interface Video {
 export interface Folder {
   id: string
   title: string
-  type: FolderType
+  type?: FolderType
+  contentType?: FolderType
   status: string
   thumbnail?: string | null
   uploadDate: Date
-  itemsCount: number
+  itemsCount?: number
+  description?: string | null
+  parts?: Video[]
   videos?: Video[]
 }
 

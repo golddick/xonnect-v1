@@ -17,12 +17,12 @@ async function requireAuthorizedUser() {
   return user
 }
 
-export async function PATCH(request: NextRequest, { params }: { params: { id: string } }) {
+export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
   try {
     const user = await requireAuthorizedUser()
     if (!user) return NextResponse.json({ message: "Unauthorized" }, { status: 401 })
 
-    const { id } = params
     const body = await request.json().catch(() => ({}))
     const action = body.action === "approve" ? "approved" : body.action === "reject" ? "rejected" : null
 

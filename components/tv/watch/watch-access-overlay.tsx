@@ -91,7 +91,10 @@ export default function WatchAccessOverlay({
   onDismiss,
 }: WatchAccessOverlayProps) {
   const [showCodeForm, setShowCodeForm] = useState(false)
+  const [isDismissed, setIsDismissed] = useState(false)
   const shouldShowAccessCodeInput = showAccessCodeInput || showCodeForm
+
+  if (isDismissed) return null
 
   return (
     <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/80 px-3 py-4 sm:px-4 sm:py-6 backdrop-blur-sm">
@@ -100,15 +103,18 @@ export default function WatchAccessOverlay({
         <div className="flex flex-col items-start gap-3 sm:items-center">
           <div className="flex items-center justify-between gap-3 w-full">
             
-            <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-between rounded-full bg-red-600/15 text-red-500">
+            <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full bg-red-600/15 text-red-500">
             <Lock className="h-4 w-4 sm:h-5 sm:w-5" />
           </div>
 
              {onDismiss ? (
             <button
               type="button"
-              onClick={onDismiss}
-              className="inline-flex h-2.5 w-2.5 lg:h-9 lg:w-9 items-center justify-center rounded-full border border-border/60 text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground"
+              onClick={() => {
+                setIsDismissed(true)
+                onDismiss?.()
+              }}
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border/60 text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground"
               aria-label="Close access prompt"
             >
               <X className="h-4 w-4" />

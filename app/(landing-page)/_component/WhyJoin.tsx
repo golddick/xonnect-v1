@@ -14,8 +14,10 @@ import {
   MessageCircle,
   Star,
   Layers,
+  ArrowRight,
 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 
 const creatorReasons = [
   {
@@ -119,7 +121,7 @@ export default function WhyJoin() {
         {/* Creators */}
         <div className="mb-16">
           <div className="flex items-center gap-3 mb-8">
-            <div className="h-px flex-1 bg-card" />
+            <div className="h-px flex-1 bg-border" />
             <span className="text-sm font-bold uppercase tracking-widest text-red-500 px-3">For Creators</span>
             <div className="h-px flex-1 bg-card" />
           </div>
@@ -131,7 +133,7 @@ export default function WhyJoin() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.08 }}
-                className="group bg-card border border-border rounded-xl p-6 hover:border-red-600/50 hover:shadow-lg hover:shadow-red-600/5 transition-all duration-300"
+                className="group bg-card border border-[#303030] rounded-xl p-6 hover:border-red-600/50 hover:shadow-lg hover:shadow-red-600/5 transition-all duration-300"
               >
                 <div className="w-12 h-12 rounded-lg bg-red-600/10 flex items-center justify-center mb-4 group-hover:bg-red-600/20 transition-colors">
                   <reason.icon className="w-6 h-6 text-red-500" />
@@ -158,7 +160,7 @@ export default function WhyJoin() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.08 }}
-                className="group bg-card border border-border rounded-xl p-6 hover:border-red-600/50 hover:shadow-lg hover:shadow-red-600/5 transition-all duration-300"
+                className="group bg-card border border-[#303030] rounded-xl p-6 hover:border-red-600/50 hover:shadow-lg hover:shadow-red-600/5 transition-all duration-300"
               >
                 <div className="w-12 h-12 rounded-lg bg-red-600/10 flex items-center justify-center mb-4 group-hover:bg-red-600/20 transition-colors">
                   <reason.icon className="w-6 h-6 text-red-500" />
@@ -168,6 +170,15 @@ export default function WhyJoin() {
               </motion.div>
             ))}
           </div>
+        </div>
+
+        <div className=" w-full flex flex-col gap-4 items-center justify-center mt-6">
+          <Button className=" flex w-[240px] bg-lightred"> 
+            <span className=" flex items-center gap-4"> Start Creating <ArrowRight/> </span>
+          </Button>
+          <Button className=" btn-fixed-black border border-border flex w-[240px] bg-muted"> 
+            <span className=" flex items-center gap-4"> Watch Events <ArrowRight/> </span>
+          </Button>
         </div>
       </div>
     </section>

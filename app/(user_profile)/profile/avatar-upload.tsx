@@ -1,8 +1,9 @@
 // Updated client - send JSON with base64
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
+import { UserRound } from "lucide-react"
 
 export default function AvatarUpload({
   initialUrl,
@@ -14,6 +15,11 @@ export default function AvatarUpload({
   const [isUploading, setIsUploading] = useState(false)
   const [previewUrl, setPreviewUrl] = useState<string | null>(initialUrl ?? null)
   const [error, setError] = useState<string | null>(null)
+  const fileInputRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    setPreviewUrl(initialUrl ?? null)
+  }, [initialUrl])
 
   // Helper to convert file to base64
   function fileToBase64(file: File): Promise<string> {
@@ -77,40 +83,46 @@ export default function AvatarUpload({
   }
 
   return (
-    <div className="space-y-3">
-      <div className="flex items-center gap-4">
+    <div className="w-full space-y-2">
+      <div className="flex justify-center">
         {previewUrl ? (
-          <div className="relative h-16 w-16 overflow-hidden rounded-full border border-border bg-background">
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            disabled={isUploading}
+            aria-label={isUploading ? "Uploading profile image" : "Change profile image"}
+            className="relative h-16 w-16 overflow-hidden rounded-full border border-border bg-background transition hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed"
+          >
             <Image
               src={previewUrl}
-              alt="Avatar preview"
+              alt=""
               fill
               className="object-cover"
               sizes="64px"
             />
-          </div>
+          </button>
         ) : (
-          <div className="flex h-16 w-16 items-center justify-center rounded-full border border-border bg-background text-sm text-muted-foreground">
-            No image
-          </div>
-        )}
-
-        <div className="flex-1">
-          <label className="block text-sm font-medium">Avatar Upload</label>
-          <input
-            type="file"
-            accept="image/*"
-            className="mt-1 w-full text-sm text-muted-foreground"
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
             disabled={isUploading}
-            onChange={(e) => onFileChange(e.target.files?.[0] ?? null)}
-          />
-          {error ? <p className="mt-1 text-xs text-red-500">{error}</p> : null}
-        </div>
+            aria-label={isUploading ? "Uploading profile image" : "Upload profile image"}
+            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-border bg-background text-muted-foreground transition hover:bg-muted disabled:cursor-not-allowed"
+          >
+            <UserRound className="h-5 w-5" aria-hidden="true" />
+          </button>
+        )}
       </div>
 
-      <p className="text-xs text-muted-foreground">
-        {isUploading ? "Uploading..." : "Choose an image from your device"}
-      </p>
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="image/*"
+        className="hidden"
+        disabled={isUploading}
+        onChange={(e) => onFileChange(e.target.files?.[0] ?? null)}
+      />
+      {error ? <p className="mt-1 text-xs text-red-500">{error}</p> : null}
     </div>
   )
 }

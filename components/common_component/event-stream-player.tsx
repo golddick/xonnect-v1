@@ -584,23 +584,7 @@ export default function  EventStreamPlayer({
         </div>
       ) : null}
 
-      {/* {shouldRenderPlaybackMedia ? (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-4 md:p-6">
-          <div className="max-w-3xl space-y-2 text-white">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold">
-                <Play className="h-3.5 w-3.5" />
-                {isEnded ? "Recording available" : "Preview available"}
-              </span>
-              {scheduledLabel ? (
-                <span className="rounded-full bg-black/55 px-3 py-1 text-xs text-white/80">
-                  {scheduledLabel}
-                </span>
-              ) : null}
-            </div>
-          </div>
-        </div>
-      ) : null} */}
+    
 
       
 

@@ -3,6 +3,7 @@
 import React, { useEffect } from 'react'
 import { useCreatorVideos } from '@/lib/hooks/use-creator-videos'
 import type { Analytics } from '@/lib/type/creator-video'
+import type { LucideIcon } from 'lucide-react'
 import {
   X,
   Eye,
@@ -224,7 +225,7 @@ const VideoAnalyticsComponent: React.FC<VideoAnalyticsComponentProps> = ({
 interface MetricCardProps {
   label: string
   value: number
-  icon: React.ReactNode
+  icon: LucideIcon
   color: 'blue' | 'red' | 'green' | 'purple' | 'orange' | 'yellow'
 }
 

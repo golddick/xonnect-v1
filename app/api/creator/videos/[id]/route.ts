@@ -4,7 +4,8 @@ import { auth } from "@/lib/auth/auth"
 import { prisma } from "@/lib/db/prisma"
 import { Role } from "@/lib/generated/prisma"
 
-export async function GET(request: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
   try {
     const session = await auth()
     const role = session?.user?.role
@@ -24,7 +25,7 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
     }
 
     const folder = await prisma.creatorVideoFolder.findFirst({
-      where: { id: params.id, creatorId: creator.id },
+      where: { id, creatorId: creator.id },
       select: {
         id: true,
         title: true,
@@ -121,7 +122,8 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
   }
 }
 
-export async function DELETE(request: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
   try {
     const session = await auth()
     const role = session?.user?.role
@@ -141,7 +143,7 @@ export async function DELETE(request: NextRequest, { params }: { params: { id: s
     }
 
     const folder = await prisma.creatorVideoFolder.findFirst({
-      where: { id: params.id, creatorId: creator.id },
+      where: { id, creatorId: creator.id },
       select: { id: true },
     })
 

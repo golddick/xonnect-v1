@@ -21,7 +21,10 @@ export default async function DashboardLayout({
 
   return (
     <div className="flex min-h-screen w-full bg-background text-foreground">
-      <SuperAdminSidebar />
+      <SuperAdminSidebar
+        adminName={session.user.name ?? null}
+        adminEmail={session.user.email}
+      />
       <main className="flex-1 flex-col md:ml-60">
         {children}
       </main>

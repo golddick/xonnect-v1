@@ -12,9 +12,10 @@ import AvatarUpload from "@/app/(user_profile)/profile/avatar-upload"
 interface ProfileEditFormProps {
   profile: Profile | null
   avatarUrlOverride?: string | null
+  fallbackFullName?: string | null
 }
 
-export function ProfileEditForm({ profile, avatarUrlOverride }: ProfileEditFormProps) {
+export function ProfileEditForm({ profile, avatarUrlOverride, fallbackFullName }: ProfileEditFormProps) {
   const router = useRouter()
   const [isLoading, setIsLoading] = useState(false)
   const [showPasswordForm, setShowPasswordForm] = useState(false)
@@ -38,7 +39,7 @@ export function ProfileEditForm({ profile, avatarUrlOverride }: ProfileEditFormP
   )
 
   const [formData, setFormData] = useState({
-    fullName: profile?.fullName || "",
+    fullName: profile?.fullName || fallbackFullName || "",
     bio: profile?.bio || "",
     avatarUrl: avatarUrlOverride ?? (profile?.avatarUrl || ""),
     age: profile?.age ? String(profile.age) : "",
@@ -53,6 +54,13 @@ export function ProfileEditForm({ profile, avatarUrlOverride }: ProfileEditFormP
       setFormData((prev) => ({ ...prev, avatarUrl: avatarUrlOverride ?? "" }))
     }
   }, [avatarUrlOverride])
+
+  useEffect(() => {
+    setFormData((prev) => ({
+      ...prev,
+      fullName: profile?.fullName || fallbackFullName || "",
+    }))
+  }, [fallbackFullName, profile?.fullName])
 
 
   const handleChange = (
@@ -156,23 +164,50 @@ export function ProfileEditForm({ profile, avatarUrlOverride }: ProfileEditFormP
   return (
     <div className="space-y-6">
       {/* Personal Information */}
-      <section className="rounded-3xl md:border md:border-border bg-card md:p-8 ">
-        <h2 className="text-lg font-semibold">Personal Information</h2>
+      <section className="rounded-3xl bg-card  ">
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-          <div>
-            <label className="block text-sm font-medium">Full Name</label>
-            <input
-              type="text"
-              name="fullName"
-              value={formData.fullName}
-              onChange={handleChange}
-              className="mt-2 w-full rounded-lg border border-border bg-background px-4 py-2 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
-              placeholder="Your full name"
+          <div className="grid grid-cols-[7rem_minmax(0,1fr)] items-start gap-4">
+            <AvatarUpload
+              initialUrl={formData.avatarUrl || null}
+              onUploaded={async (url) => {
+                setFormData((prev) => ({ ...prev, avatarUrl: url }))
+
+                const res = await fetch("/api/profile/update", {
+                  method: "PUT",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    avatarUrl: url,
+                  }),
+                })
+
+                if (!res.ok) {
+                  const error = await res.json().catch(() => null)
+                  toast.error(error?.message ?? "Failed to update avatar URL")
+                  return
+                }
+
+                toast.success("Avatar updated")
+                router.refresh()
+              }}
             />
+
+            <div className="min-w-0">
+              <input
+                id="profile-full-name"
+                type="text"
+                name="fullName"
+                value={formData.fullName}
+                onChange={handleChange}
+                className="mt-2 w-full rounded-lg border border-border bg-background px-4 py-2 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
+                placeholder="Your full name"
+              />
+            </div>
           </div>
 
+     
+          
           <div>
-            <label className="block text-sm font-medium">Bio</label>
+            {/* <label className="block text-sm font-medium">Bio</label> */}
             <textarea
               name="bio"
               value={formData.bio}
@@ -183,52 +218,9 @@ export function ProfileEditForm({ profile, avatarUrlOverride }: ProfileEditFormP
             />
           </div>
 
-          <div>
-            <label className="block text-sm font-medium">Avatar URL</label>
-            <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-3">
-              {/* <input
-                type="text"
-                name="avatarUrl"
-                value={formData.avatarUrl}
-                onChange={handleChange}
-                className="w-full sm:flex-1 rounded-lg border border-border bg-background px-4 py-2 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
-                placeholder="https://... (optional)"
-              /> */}
-
-              <div className="w-full sm:w-auto">
-                <AvatarUpload
-                  initialUrl={formData.avatarUrl || null}
-                  onUploaded={async (url) => {
-
-                    setFormData((prev) => ({ ...prev, avatarUrl: url }))
-
-                    const res = await fetch("/api/profile/update", {
-                      method: "PUT",
-                      headers: { "Content-Type": "application/json" },
-                      body: JSON.stringify({
-                        avatarUrl: url,
-                      }),
-                    })
-
-                    if (!res.ok) {
-                      const error = await res.json().catch(() => null)
-                      toast.error(
-                        error?.message ?? "Failed to update avatar URL"
-                      )
-                      return
-                    }
-
-                    toast.success("Avatar updated")
-                    router.refresh()
-                  }}
-                />
-              </div>
-            </div>
-          </div>
-
 
           <div>
-            <label className="block text-sm font-medium">Address</label>
+            {/* <label className="block text-sm font-medium">Address</label> */}
             <div className="mt-2 space-y-3">
               <div className="flex items-center gap-3">
                 <input
@@ -241,7 +233,7 @@ export function ProfileEditForm({ profile, avatarUrlOverride }: ProfileEditFormP
                 <button
                   type="button"
                   onClick={() => setLocationModalOpen(true)}
-                  className="rounded-xl border border-border bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition hover:opacity-90 disabled:opacity-50"
+                  className="rounded-xl border border-border bg-red-500 px-4 py-2 text-sm font-semibold text-primary-foreground transition hover:opacity-90 disabled:opacity-50"
                 >
                   Select
                 </button>
@@ -257,9 +249,9 @@ export function ProfileEditForm({ profile, avatarUrlOverride }: ProfileEditFormP
             </div>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-2">
             <div>
-              <label className="block text-sm font-medium">Age</label>
+              {/* <label className="block text-sm font-medium">Age</label> */}
               <input
                 type="number"
                 name="age"
@@ -273,7 +265,7 @@ export function ProfileEditForm({ profile, avatarUrlOverride }: ProfileEditFormP
             </div>
 
             <div>
-              <label className="block text-sm font-medium">Sex</label>
+              {/* <label className="block text-sm font-medium">Sex</label> */}
               <select
                 name="sex"
                 value={formData.sex}
@@ -292,7 +284,7 @@ export function ProfileEditForm({ profile, avatarUrlOverride }: ProfileEditFormP
           <button
             type="submit"
             disabled={isLoading}
-            className="mt-6 inline-flex rounded-xl border border-border bg-primary px-6 py-2 font-semibold text-primary-foreground transition hover:opacity-90 disabled:opacity-50"
+            className="inline-flex rounded-xl bg-red-500 px-6 py-2 font-semibold text-primary-foreground transition hover:opacity-90 disabled:opacity-50"
           >
             {isLoading ? "Saving..." : "Save Changes"}
           </button>
@@ -312,7 +304,7 @@ export function ProfileEditForm({ profile, avatarUrlOverride }: ProfileEditFormP
       ) : null}
 
       {/* Password Management */}
-      <section className="rounded-3xl md:border md:border-border bg-card md:p-8">
+      <section className="rounded-3xl md:border md:border-border bg-card md:p-4">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-lg font-semibold">Security</h2>

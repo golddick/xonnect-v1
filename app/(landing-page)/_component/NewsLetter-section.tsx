@@ -10,9 +10,15 @@ import { useNewsletterSubscription } from "@/hook/useHook/useNewsletterSubscript
 type Props = {
   source?: string
   onSuccess?: () => void
+  variant?: "default" | "article"
 }
 
-const NewsLetterSection = ({ source = "blog_page", onSuccess }: Props) => {
+const NewsLetterSection = ({
+  source = "blog_page",
+  onSuccess,
+  variant = "default",
+}: Props) => {
+  const isArticleVariant = variant === "article"
   const {
     email,
     setEmail,
@@ -41,14 +47,24 @@ const NewsLetterSection = ({ source = "blog_page", onSuccess }: Props) => {
   }, [showSuccess, onSuccess]);
 
   return (
-    <section className="py-20 px-6 md:px-8">
+    <section
+      className={
+        isArticleVariant
+          ? "px-4 py-8 sm:px-8"
+          : "py-20 px-6 md:px-8"
+      }
+    >
       <div className="max-w-4xl mx-auto text-center">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="bg-card backdrop-blur-sm border border-border rounded-2xl p-8 relative overflow-hidden"
+          className={`bg-transparent backdrop-blur-sm border border-border relative overflow-hidden ${
+            isArticleVariant
+              ? "rounded-lg p-6 sm:p-8"
+              : "rounded-2xl p-8"
+          }`}
         >
           {/* Success Overlay */}
           {showSuccess && (
@@ -67,15 +83,43 @@ const NewsLetterSection = ({ source = "blog_page", onSuccess }: Props) => {
             </motion.div>
           )}
 
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
-            Stay Updated with <span className="text-red-500">Xonnect Insights</span>
+          <h2
+            className={
+              isArticleVariant
+                ? "text-2xl font-bold mb-3"
+                : "text-3xl md:text-4xl font-bold mb-6"
+            }
+          >
+            {isArticleVariant ? (
+              "Stay in the loop."
+            ) : (
+              <>
+                Stay Updated with{" "}
+                <span className="bg-lightred rounded-xl p-2 text-white">Xonnect Insights</span>
+              </>
+            )}
           </h2>
-          <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-4xl mx-auto">
-            Get the latest tips, strategies, and industry insights delivered to your inbox weekly.
+          <p
+            className={`text-muted-foreground mx-auto ${
+              isArticleVariant
+                ? "text-sm mb-4 max-w-xl"
+                : "text-lg md:text-xl mb-8 max-w-4xl"
+            }`}
+          >
+            {isArticleVariant
+              ? "Join 1,000+ readers getting our weekly digest of tech, design, and culture."
+              : "Get the latest tips, strategies, and industry insights delivered to your inbox weekly."}
           </p>
           
-          <form onSubmit={handleSubmit} className="max-w-md mx-auto">
-            <div className="flex flex-col sm:flex-row gap-4 mb-4">
+          <form
+            onSubmit={handleSubmit}
+            className={isArticleVariant ? "mx-auto max-w-[340px]" : "max-w-md mx-auto"}
+          >
+            <div
+              className={`flex flex-col sm:flex-row mb-4 ${
+                isArticleVariant ? "gap-3" : "gap-4"
+              }`}
+            >
               <div className="flex-1 relative">
                 <input
                   type="email"
@@ -83,7 +127,11 @@ const NewsLetterSection = ({ source = "blog_page", onSuccess }: Props) => {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
                   disabled={isLoading}
-                  className="w-full bg-muted/50 border border-border rounded-lg px-4 py-3 text-foreground placeholder-muted-foreground focus:outline-none focus:border-red-500 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className={`w-full bg-muted/50 border border-border text-foreground placeholder-muted-foreground focus:outline-none transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${
+                    isArticleVariant
+                      ? "focus:border-destructive rounded-md px-4 py-2"
+                      : "focus:border-red-500 rounded-lg px-4 py-3"
+                  }`}
                   aria-label="Email address for newsletter subscription"
                   aria-invalid={!!error}
                   aria-describedby={error ? "email-error" : undefined}
@@ -94,7 +142,11 @@ const NewsLetterSection = ({ source = "blog_page", onSuccess }: Props) => {
               <button
                 type="submit"
                 disabled={isLoading || !email.trim()}
-                className="bg-red-600 hover:bg-red-700 disabled:bg-red-800 disabled:cursor-not-allowed text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 flex items-center justify-center gap-2 min-w-[120px]"
+                className={`disabled:cursor-not-allowed font-semibold transition-all duration-300 flex items-center justify-center gap-2 ${
+                  isArticleVariant
+                    ? "bg-destructive hover:bg-destructive/90 disabled:bg-destructive/70 text-destructive-foreground px-4 py-2 rounded-md min-w-[88px] text-xs"
+                    : "bg-red-600 hover:bg-red-700 disabled:bg-red-800 text-white px-6 py-3 rounded-lg min-w-[120px]"
+                }`}
               >
                 {isLoading ? (
                   <>
@@ -102,7 +154,7 @@ const NewsLetterSection = ({ source = "blog_page", onSuccess }: Props) => {
                     Subscribing...
                   </>
                 ) : (
-                  'Subscribe'
+                  isArticleVariant ? 'Join Now' : 'Subscribe'
                 )}
               </button>
             </div>
@@ -121,9 +173,11 @@ const NewsLetterSection = ({ source = "blog_page", onSuccess }: Props) => {
               </motion.div>
             )}
 
-            <p className="text-sm text-muted-foreground">
-              No spam, unsubscribe at any time.
-            </p>
+            {!isArticleVariant && (
+              <p className="text-sm text-muted-foreground">
+                No spam, unsubscribe at any time.
+              </p>
+            )}
             
             {/* Success Message (alternative to overlay) */}
             {showSuccess && (
@@ -132,15 +186,27 @@ const NewsLetterSection = ({ source = "blog_page", onSuccess }: Props) => {
                 animate={{ opacity: 1 }}
                 className="text-green-400 text-sm mt-4"
               >
-                🎉 Welcome aboard! Check your email for confirmation.
+                Welcome aboard! Check your email for confirmation.
               </motion.p>
             )}
           </form>
 
           {/* Stats or additional info */}
-          <div className="mt-8 pt-8 border-t border-border">
-            <p className="text-muted-foreground text-sm">
-              Join <span className="text-red-400 font-semibold">1,000+</span> users already receiving our insights
+          <div
+            className={`border-t border-border ${
+              isArticleVariant ? "mt-6 pt-4" : "mt-8 pt-8"
+            }`}
+          >
+            <p className={`text-muted-foreground ${isArticleVariant ? "text-xs" : "text-sm"}`}>
+              Join{" "}
+              <span
+                className={`font-semibold ${
+                  isArticleVariant ? "text-destructive" : "text-red-400"
+                }`}
+              >
+                1,000+
+              </span>{" "}
+              users already receiving our insights
             </p>
           </div>
         </motion.div>

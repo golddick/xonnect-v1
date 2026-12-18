@@ -72,8 +72,10 @@ interface Creator {
 
 export default function ProfileClient({
   profile,
+  fallbackFullName,
 }: {
   profile: Profile | null
+  fallbackFullName: string | null
 }) {
   const uploadedAvatarUrl = profile?.avatarUrl ?? null
   const { activeTab, setActiveTab } = useProfileNavigation()
@@ -135,7 +137,7 @@ export default function ProfileClient({
                   className={`flex w-full items-center gap-3 rounded-lg px-4 py-3 transition-colors ${
                     activeTab === id
                       ? "bg-primary text-primary-foreground"
-                      : "text-muted-foreground hover:bg-muted"
+                      : "text-muted-foreground "
                   }`}
                 >
                   <Icon className="h-5 w-5" />
@@ -152,15 +154,10 @@ export default function ProfileClient({
            
             {activeTab === "profile" && (
               <div className="space-y-6">
-                <div>
-                  <h2 className="text-2xl font-bold">Edit Profile</h2>
-                  <p className="mt-2 text-sm hidden md:block text-muted-foreground">
-                    Update your profile information
-                  </p>
-                </div>
                 <ProfileEditForm
                   profile={profile}
                   avatarUrlOverride={uploadedAvatarUrl}
+                  fallbackFullName={fallbackFullName}
                 />
               </div>
             )}

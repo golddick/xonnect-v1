@@ -36,7 +36,7 @@ export default function EmailModal({
       subject: typeof tpl.subject === 'function' ? tpl.subject(request.company) : tpl.subject,
       body: tpl.body(request.contactPerson, 
         template === 'approval' ? request.company : 
-        template === 'followup' ? request.requestDate : undefined)
+        template === 'followup' ? (request.requestDate ?? request.createdAt) : undefined)
     })
   }
 

@@ -7,14 +7,14 @@ function normalizeEmail(email: string | null | undefined): string | undefined {
   return typeof email === "string" ? email.toLowerCase().trim() : undefined
 }
 
-export async function PUT(request: NextRequest, { params }: { params: { id: string } }) {
+export async function PUT(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id: payoutAccountId } = await params
   try {
     const session = await auth()
     if (!session?.user?.email || session.user.role !== Role.CREATOR) {
       return NextResponse.json({ message: "Unauthorized" }, { status: 401 })
     }
 
-    const payoutAccountId = params.id
     const email = normalizeEmail(session.user.email)
     if (!email) {
       return NextResponse.json({ message: "Invalid email" }, { status: 400 })
@@ -56,14 +56,14 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
   }
 }
 
-export async function DELETE(request: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id: payoutAccountId } = await params
   try {
     const session = await auth()
     if (!session?.user?.email || session.user.role !== Role.CREATOR) {
       return NextResponse.json({ message: "Unauthorized" }, { status: 401 })
     }
 
-    const payoutAccountId = params.id
     const email = normalizeEmail(session.user.email)
     if (!email) {
       return NextResponse.json({ message: "Invalid email" }, { status: 400 })

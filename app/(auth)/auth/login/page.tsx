@@ -156,7 +156,7 @@ export default function LoginPage() {
   return (
     <AuthLayout
       title="Sign in"
-      subtitle="Use email first, then password or OTP depending on your account state"
+      subtitle="Use email with Password or OTP depending on your account state"
     >
      
 
@@ -165,13 +165,12 @@ export default function LoginPage() {
           <div className="space-y-2">
             <label className="block text-sm font-medium text-muted-foreground">Email Address</label>
             <div className="relative">
-              <Mail className="absolute left-3 top-3 h-5 w-5 text-muted-foreground/60" />
               <input
                 ref={emailRef}
                 type="email"
                 defaultValue={email}
                 placeholder="you@example.com"
-                className="w-full rounded-xl border border-border bg-background px-10 py-3 text-foreground outline-none transition focus:border-foreground/30"
+                className="w-full rounded-xl border border-border bg-transparent px-3 py-3 text-foreground outline-none transition focus:border-foreground/30"
                 required
               />
             </div>
@@ -186,7 +185,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full rounded-xl bg-foreground px-4 py-3 font-semibold text-background transition disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-xl bg-red-600 px-4 py-3 font-semibold text-background transition disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isLoading ? "Checking..." : "Continue"}
           </button>
@@ -204,7 +203,7 @@ export default function LoginPage() {
         <form onSubmit={handlePasswordLogin} className="space-y-5">
           <div className="rounded-2xl ">
             <p className="text-sm text-muted-foreground">Signed in as</p>
-            <p className="mt-1 font-medium text-foreground">{fullName || email}</p>
+            <p className="mt-1 font-medium capitalize text-foreground">{fullName || email}</p>
           </div>
 
           <div className="space-y-2">
@@ -218,7 +217,6 @@ export default function LoginPage() {
               </Link>
             </div>
             <div className="relative">
-              <Lock className="absolute left-3 top-3 h-5 w-5 text-muted-foreground/60" />
               <input
                 ref={passwordRef}
                 type={showPassword ? "text" : "password"}
@@ -245,7 +243,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full rounded-xl bg-foreground px-4 py-3 font-semibold text-background transition disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-xl bg-red-600 px-4 py-3 font-semibold text-background transition disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isLoading ? "Signing in..." : "Sign in... "}
           </button>
@@ -267,7 +265,7 @@ export default function LoginPage() {
               <ShieldCheck className="h-4 w-4" />
               <span>OTP sent to {email}</span>
             </div>
-            <p className="mt-2 font-medium text-foreground">{fullName || "Your account"}</p>
+            {/* <p className="mt-2 font-medium capitalize text-foreground">{fullName || "Your account"}</p> */}
           </div>
 
           <div className="space-y-2">

@@ -9,6 +9,8 @@ export interface EnterpriseRequest {
   status: "pending" | "approved" | "rejected"
   requirements: string
   estimatedUsers: number
+  requestDate?: string
+  notes?: string
 }
 
 export interface EmailTemplate {

@@ -34,7 +34,7 @@
 
 "use client"
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Footer from '@/components/footer'
 import XonnectSplash from '@/components/splash_screen/xonnect-splash'
 import Navigation from '@/components/nav/navigation'
@@ -46,14 +46,19 @@ export default function LandingPageLayout({
 }>) {
   const [showContent, setShowContent] = useState(false)
 
+  useEffect(() => {
+    document.documentElement.classList.add("hidden-scrollbar")
+    return () => document.documentElement.classList.remove("hidden-scrollbar")
+  }, [])
+
   return (
     <>
       <XonnectSplash onComplete={() => setShowContent(true)} />
       
       {showContent && (
-        <div className="min-h-screen flex flex-col bg-background text-foreground">
+        <div className="mx-auto flex w-full max-w-[1440px] hidden-scrollbar flex-col gap-6 ">
           <Navigation />
-          <main className="flex-1 mt-14 ">
+          <main className="flex-1  mt-6">
             {children}
           </main>
           <Footer />
