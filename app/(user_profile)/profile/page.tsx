@@ -32,7 +32,10 @@ export default async function ProfilePage({
             message="Account successfully created. You are ready to start creating events."
           />
           <div className="space-y-6">
-            <ProfileClient profile={profile} />
+            <ProfileClient
+              profile={profile}
+              fallbackFullName={session.user.name ?? null}
+            />
           </div>
         </div>
       </ProfileNavigationProvider>

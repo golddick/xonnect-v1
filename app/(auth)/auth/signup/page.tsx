@@ -5,7 +5,6 @@ import { useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
 import { signIn } from "next-auth/react"
-import { Mail, User } from "lucide-react"
 
 import AuthLayout from "@/components/auth-layout"
 
@@ -63,13 +62,12 @@ export default function SignupPage() {
       <form onSubmit={handleSubmit} className="space-y-5">
         <div className="space-y-2">
           <label className="block text-sm font-medium text-muted-foreground">Full Name</label>
-          <div className="relative">
-            <User className="absolute left-3 top-3 h-5 w-5 text-muted-foreground/60" />
+          <div className=" ">
             <input
               ref={fullNameRef}
               type="text"
               placeholder="John Doe"
-              className="w-full rounded-xl border border-border bg-background px-10 py-3 text-foreground outline-none transition focus:border-foreground/30"
+              className="w-full rounded-xl border border-border bg-transparent px-3 py-3 text-foreground outline-none transition focus:border-foreground/30"
               required
             />
           </div>
@@ -77,13 +75,12 @@ export default function SignupPage() {
 
         <div className="space-y-2">
           <label className="block text-sm font-medium text-muted-foreground">Email Address</label>
-          <div className="relative">
-            <Mail className="absolute left-3 top-3 h-5 w-5 text-muted-foreground/60" />
+          <div className=""> 
             <input
               ref={emailRef}
               type="email"
               placeholder="you@example.com"
-              className="w-full rounded-xl border border-border bg-background px-10 py-3 text-foreground outline-none transition focus:border-foreground/30"
+              className="w-full rounded-xl border border-border bg-transparent px-3 py-3 text-foreground outline-none transition focus:border-foreground/30"
               required
             />
           </div>

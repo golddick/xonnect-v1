@@ -2,28 +2,21 @@
 
 import { useEffect, useState, useRef } from "react"
 import { motion } from "framer-motion"
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent } from "@/components/ui/dialog"
-import { ArrowRight, Users, Tv, DollarSign, Globe, X } from "lucide-react"
+import { ArrowRight, X } from "lucide-react"
 import Link from "next/link"
 import { toast } from "sonner"
-import XonnectHero from "./_component/XonnectHero"
-import LiveNow from "./_component/LiveNow"
 import WhyJoin from "./_component/WhyJoin"
 import NewsLetterSection from "./_component/NewsLetter-section"
+import HeroSection from "./_component/LandingHero"
+import FAQSection, { type FAQItem } from "./_component/FAQSection"
 
-// ─── Stats Bar ────────────────────────────────────────────────────────────────
-const stats = [
-  { icon: Users, value: "20K+", label: "Active Viewers" },
-  { icon: Tv, value: "8K+", label: "Live Streams Hosted" },
-  { icon: DollarSign, value: "$1M+", label: "Paid Out to Creators" },
-  { icon: Globe, value: "60+", label: "Countries Reached" },
-]
+
 
 // ─── FAQ Data ─────────────────────────────────────────────────────────────────
-const faqs = [
+const faqs: FAQItem[] = [
   {
     q: "What is Xonnect?",
     a: "Xonnect is a live streaming and on-demand content platform that connects creators and viewers worldwide. Unlike traditional platforms, Xonnect uses a pay-on-demand model viewers pay only for the specific streams or events they want to watch. Think of it as your front-row seat to the world's most exciting live events, masterclasses, concerts, gaming tournaments, and more.",
@@ -110,65 +103,38 @@ export default function HomePage() {
   return (
     <div className="min-h-screen w-full mx-auto bg-background text-foreground overflow-x-hidden">
       {/* 1.  Hero */}
-      <XonnectHero />
-    <div className="min-h-screen max-w-[1480px] mx-auto  ">
-
-      
-   
-
-      {/* 2. Stats Bar */}
-      {/* <section className="relative z-10  bg-card/50 backdrop-blur-sm py-6 px-4 sm:px-6 md:px-8">
-        <div className="w-full ">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-0 md:divide-x divide-border">
-            {stats.map((stat, i) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.08 }}
-                className="flex flex-col items-center text-center px-4"
-              >
-                <stat.icon className="w-5 h-5 text-red-500 mb-2" />
-                <span className="text-2xl sm:text-3xl font-black text-foreground">{stat.value}</span>
-                <span className="text-xs sm:text-sm text-muted-foreground mt-1">{stat.label}</span>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section> */}
-
-      {/* 3. Live Now / Trending Now */}
-      <LiveNow />
-
-      {/* 4. Feature Highlight — split layout */}
-      <section className="relative z-10 py-20 px-4 sm:px-6 md:px-8 overflow-hidden">
-        <div className="w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <HeroSection />
+  
+      {/* 2. Creator Feature */}
+      <section className="relative z-10 w-full py-20 px-4 sm:px-6 md:px-8">
+        <div className="mx-auto w-full max-w-7xl">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
             {/* Image side */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
-              className="relative"
+              className="relative mx-auto w-full max-w-[620px]"
             >
-              <div className="absolute -inset-4 bg-red-600/10 rounded-3xl blur-2xl" />
-              <img
-                src="/futuristic-creator-workspace-with-charts-and-analy.png"
-                alt="Creator workspace"
-                className="relative z-10 rounded-2xl shadow-2xl w-full  object-cover"
-              />
-              {/* Floating card */}
-              <motion.div
-                animate={{ y: [0, -8, 0] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -bottom-6 -right-4 z-20 bg-card border border-border rounded-xl px-5 py-4 shadow-xl"
-              >
-                <p className="text-xs text-muted-foreground mb-1">This month's earnings</p>
-                <p className="text-2xl font-black text-foreground">$4,820</p>
-                <p className="text-xs text-red-500 font-semibold mt-1">↑ 34% from last month</p>
-              </motion.div>
+              <div className="relative aspect-square">
+                <img
+                  src="/creator.png"
+                  alt="Creator recording content in a home studio"
+                  className="absolute inset-0 z-10 h-full w-full rounded-2xl object-cover shadow-2xl"
+                />
+              </div>
+              <div className="absolute -bottom-6 right-0 z-20 h-[199px] w-[228px] rounded-[18px] bg-background sm:-right-2">
+                <div className="absolute bottom-0 right-0 flex h-[183px] w-[213px] flex-col justify-between rounded-2xl bg-card p-6 text-card-foreground">
+                  <div>
+                    <p className="mb-1 text-sm text-muted-foreground">This month earnings:</p>
+                    <p className="text-3xl font-bold">$4,234</p>
+                  </div>
+                  <p className="text-sm font-medium text-green-600">
+                    ↑ 56% from last month
+                  </p>
+                </div>
+              </div>
             </motion.div>
 
             {/* Text side */}
@@ -210,8 +176,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Viewer Feature — reversed */}
-      <section className="relative z-10 py-20 px-4 sm:px-6 md:px-8 bg-card/30">
+      {/* 3. Viewer Feature — reversed */}
+      <section className="relative z-10 py-20 px-4 sm:px-6 md:px-8 bg-card">
         <div className="w-full">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Text side */}
@@ -227,7 +193,8 @@ export default function HomePage() {
                 Watch What<br />You Love.
               </h2>
               <p className="text-muted-foreground text-lg leading-relaxed">
-                No subscription traps. Browse thousands of live events and on-demand streams for free. Only pay when you find something you truly want to experience on any screen, anywhere.
+                No subscription traps. Browse thousands of live events and on-demand streams for free. 
+                Only pay when you find something you truly want to experience on any screen, anywhere.
               </p>
               <ul className="space-y-3">
                 {[
@@ -258,64 +225,23 @@ export default function HomePage() {
               transition={{ duration: 0.7 }}
               className="relative order-1 lg:order-2"
             >
-              <div className="absolute -inset-4 bg-red-600/10 rounded-3xl blur-2xl" />
+
               <div className="relative z-10 grid grid-cols-2 gap-3">
-                <img src="/vibrant-concert.png" alt="Concert" className="rounded-xl shadow-lg w-full object-cover aspect-square" />
-                <img src="/gaming-tournament.png" alt="Gaming" className="rounded-xl shadow-lg w-full object-cover aspect-square mt-6" />
-                <img src="/cooking-show.jpg" alt="Cooking" className="rounded-xl shadow-lg w-full object-cover aspect-square -mt-6" />
-                <img src="/tech-conference.jpg" alt="Tech" className="rounded-xl shadow-lg w-full object-cover aspect-square" />
+                <img src="/image5.png" alt="img" className="rounded-xl shadow-lg w-full object-cover aspect-square" />
+                <img src="/image6.png" alt="img" className="rounded-xl shadow-lg w-full object-cover aspect-square mt-6" />
+                <img src="/cooking-show.jpg" alt="img" className="rounded-xl shadow-lg w-full object-cover aspect-square -mt-6" />
+                <img src="/music-performance.jpg" alt="img" className="rounded-xl shadow-lg w-full object-cover aspect-square" />
               </div>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* 6. Why Join — covers both user types */}
+      {/* 4. Why Join — covers both user types */}
       <WhyJoin />
 
-      {/* 7. FAQ */}
-      <section className="relative z-10 py-20 px-4 sm:px-6 md:px-8 bg-card/30">
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-14"
-          >
-            <Badge variant="destructive" className="mb-4">FAQ</Badge>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-foreground mb-4">
-              What's Xonnect?
-            </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Everything you need to know about the platform answered clearly and honestly.
-            </p>
-          </motion.div>
-
-          <Accordion type="single" collapsible className="space-y-3">
-            {faqs.map((faq, i) => (
-              <motion.div
-                key={faq.q}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.06 }}
-              >
-                <AccordionItem
-                  value={`item-${i}`}
-                  className="bg-card border border-border rounded-xl overflow-hidden"
-                >
-                  <AccordionTrigger className="px-6 py-5 text-left font-semibold text-foreground hover:no-underline hover:text-red-500 transition-colors text-sm sm:text-base">
-                    {faq.q}
-                  </AccordionTrigger>
-                  <AccordionContent className="px-6 pb-5 text-muted-foreground text-sm leading-relaxed">
-                    {faq.a}
-                  </AccordionContent>
-                </AccordionItem>
-              </motion.div>
-            ))}
-          </Accordion>
-        </div>
-      </section>
+      {/* 5. FAQ */}
+      <FAQSection faqs={faqs} />
 
       {/* 8. Final CTA Banner */}
 
@@ -346,7 +272,7 @@ export default function HomePage() {
   </DialogContent>
 </Dialog>
 
-    </div>
+  
     </div>
   )
 }

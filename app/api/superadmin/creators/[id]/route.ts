@@ -18,7 +18,8 @@ async function requireAuthorizedUser() {
   return user
 }
 
-export async function GET(request: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
   try {
     const user = await requireAuthorizedUser()
 
@@ -27,7 +28,7 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
     }
 
     const creator = await prisma.creator.findUnique({
-      where: { id: params.id },
+      where: { id },
       include: {
         profile: {
           select: {
@@ -68,7 +69,8 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
   }
 }
 
-export async function PUT(request: NextRequest, { params }: { params: { id: string } }) {
+export async function PUT(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
   try {
     const user = await requireAuthorizedUser()
 
@@ -100,7 +102,7 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
     }
 
     const updatedCreator = await prisma.creator.update({
-      where: { id: params.id },
+      where: { id },
       data: updates,
       include: {
         profile: {

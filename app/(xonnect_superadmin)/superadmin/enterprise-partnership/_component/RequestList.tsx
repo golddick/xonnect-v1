@@ -80,11 +80,11 @@ export default function RequestList({
                   </div>
                   <div className="flex items-center gap-2 text-muted-foreground">
                     <Clock className="w-4 h-4 flex-shrink-0" />
-                    <span>{request.requestDate}</span>
+                    <span>{request.requestDate ?? request.createdAt}</span>
                   </div>
                 </div>
 
-                <p className="text-sm text-muted-foreground mb-4">{request.notes}</p>
+                <p className="text-sm text-muted-foreground mb-4">{request.notes ?? request.requirements}</p>
 
                 <div className="flex flex-wrap gap-2 mb-4">
                   <span className="bg-blue-600/20 text-blue-400 px-3 py-1 rounded-full text-xs font-medium">

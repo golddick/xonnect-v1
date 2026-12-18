@@ -48,6 +48,8 @@ const config: Config = {
   			border: 'hsl(var(--border))',
   			input: 'hsl(var(--input))',
   			ring: 'hsl(var(--ring))',
+  			deepred: 'hsl(var(--deepred) / <alpha-value>)',
+  			lightred: 'hsl(var(--lightred) / <alpha-value>)',
   			chart: {
   				'1': 'hsl(var(--chart-1))',
   				'2': 'hsl(var(--chart-2))',

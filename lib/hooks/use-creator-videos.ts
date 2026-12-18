@@ -95,7 +95,18 @@ export const useCreatorVideos = (): UseCreatorVideosState & UseCreatorVideosActi
         const data: ApiVideoDetailResponse = await response.json()
         setState((prev) => ({
           ...prev,
-          currentFolder: data.folder as Folder,
+          currentFolder: {
+            id: data.folder.id,
+            title: data.folder.title,
+            contentType: data.folder.contentType,
+            type: data.folder.contentType,
+            status: data.folder.status,
+            thumbnail: data.folder.thumbnail,
+            uploadDate: data.folder.uploadDate,
+            description: data.folder.description,
+            itemsCount: data.folder.parts.length,
+            parts: data.folder.parts,
+          } satisfies Folder,
           loading: false,
         }))
       } catch (error) {

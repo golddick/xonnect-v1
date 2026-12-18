@@ -17,20 +17,7 @@ const Footer = () => {
               Revolutionizing digital collaboration and connection. Where innovation meets simplicity, and connections
               become possibilities.
             </p>
-            <div className="flex space-x-4">
-              <a href="#" className="text-gray-400 hover:text-red-500 transition-colors">
-                <Twitter className="w-5 h-5" />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-red-500 transition-colors">
-                <Instagram className="w-5 h-5" />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-red-500 transition-colors">
-                <Youtube className="w-5 h-5" />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-red-500 transition-colors">
-                <Linkedin className="w-5 h-5" />
-              </a>
-            </div>
+            
           </div>
 
           {/* Product */}
@@ -102,8 +89,20 @@ const Footer = () => {
         </div>
 
         {/* Contact Info */}
-        <div className="border-t border-white/10 pt-8 mb-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="border-t border-white/10 pt-8 mb-8 flex flex-col md:flex-row md:justify-between md:items-center gap-6">
+        <div className="flex space-x-4">
+              <a href="#" className="text-gray-400 hover:text-red-500 transition-colors">
+                <Twitter className="w-5 h-5" />
+              </a>
+              <a href="#" className="text-gray-400 hover:text-red-500 transition-colors">
+                <Instagram className="w-5 h-5" />
+              </a>
+              <a href="#" className="text-gray-400 hover:text-red-500 transition-colors">
+                <Youtube className="w-5 h-5" />
+              </a>
+              
+            </div>
+          <div className="flex items-center gap-6">
             <div className="flex items-center space-x-3">
               <Mail className="w-5 h-5 text-red-500" />
               <span className="text-gray-400">hrxonnet@gmail.com</span>

@@ -32,7 +32,7 @@ export default function ApprovedAccounts({ requests, onSendEmail }: ApprovedAcco
                 <td className="py-4 px-4 text-muted-foreground">{request.contactPerson}</td>
                 <td className="py-4 px-4 text-red-400">{request.email}</td>
                 <td className="py-4 px-4 text-muted-foreground">{request.estimatedUsers.toLocaleString()}</td>
-                <td className="py-4 px-4 text-muted-foreground">{request.requestDate}</td>
+                <td className="py-4 px-4 text-muted-foreground">{request.requestDate ?? request.createdAt}</td>
                 <td className="py-4 px-4">
                   <button
                     onClick={() => onSendEmail(request)}

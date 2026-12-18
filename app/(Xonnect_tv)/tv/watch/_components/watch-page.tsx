@@ -1449,7 +1449,7 @@ export default function WatchPage({ kind, watchId }: WatchPageProps) {
     }
 
     const streamTicket = (eventData.tickets ?? []).find((ticket: any) => ticket.access === "STREAM")
-    const eventLockOverlay = (
+    const eventLockOverlay = !accessOverlayDismissed ? (
       <WatchAccessOverlay
         title={eventData.status === "LIVE" ? "locked" : "Get access"}
         description={
@@ -1528,7 +1528,7 @@ export default function WatchPage({ kind, watchId }: WatchPageProps) {
           setMessage(nextAccessCode ? "Access code copied into the unlock field and the event is being verified." : "Access code copied into the unlock field.")
         }}
         />
-      )
+      ) : null
 
     return (
       <div className="min-h-screen w-full hidden-scrollbar bg-background text-foreground pb-20">

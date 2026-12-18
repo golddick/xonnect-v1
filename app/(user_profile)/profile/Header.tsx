@@ -69,7 +69,7 @@ export function ProfileHeader({
           )}
           <Link href="/" className="hidden items-center space-x-2 md:flex">
             <Logo />
-            <span className="text-xl font-bold text-red-600">Xonnect</span>
+            <span className="text-xl font-bold ">Xonnect</span>
           </Link>
         </div>
 

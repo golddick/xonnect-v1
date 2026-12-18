@@ -215,35 +215,17 @@ export default function EnterprisePage() {
   }
 
   return (
-    <div className="min-h-screen max-w-[1480px] mx-auto bg-background text-foreground overflow-hidden">
-      {/* Background elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-red-600/20 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-red-600/5 rounded-full blur-3xl animate-pulse delay-1000"></div>
-      </div>
+    <div className="min-h-screen  mx-auto bg-background text-foreground overflow-hidden">
+    
       
       {/* Hero Section */}
       <div className="relative z-10">
         <HeroSection2
           title={heroData.badge.text}
-          ICON={<heroData.badge.icon className="w-4 h-4" />}
           iconTitle="Our Partnership"
         />
       </div>
 
-      {/* Partnership Benefits */}
-      {/* <section className="relative z-10 py-8 md:py-8">
-        <div className="max-w-6xl 2xl:max-w-[100rem] mx-auto px-4 sm:px-6 md:px-8">
-          <div className="text-center mb-12 md:mb-16">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4 sm:mb-6">{benefitsData.title}</h2>
-            <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto px-4">
-              {benefitsData.description}
-            </p>
-          </div>
-
-       
-        </div>
-      </section> */}
 
       {/* Features Grid */}
       <section className="relative z-10 py-12 md:py-20 ">

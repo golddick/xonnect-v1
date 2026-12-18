@@ -10,12 +10,8 @@ export default function TermsPage() {
 
       {/* Hero Section */}
 
-        <section className="relative pt-32 pb-8 px-6 md:px-8 overflow-hidden">
-        {/* Background elements */}
-        <div className="absolute inset-0">
-          <div className="absolute top-10 left-10 w-64 h-64 bg-red-600/10 rounded-full blur-3xl animate-pulse"></div>
-          <div className="absolute bottom-10 right-10 w-80 h-80 bg-red-600/5 rounded-full blur-3xl animate-pulse delay-1000"></div>
-        </div>
+        <section className="relative hero-grid pt-32 pb-8 px-6 md:px-8 overflow-hidden">
+        
 
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
@@ -260,7 +256,7 @@ export default function TermsPage() {
               </CardContent>
             </Card>
 
-            <Card className="mb-8 bg-card border-border">
+            {/* <Card className="mb-8 bg-card border-border">
               <CardContent className="p-8 flex flex-col items-center justify-center w-full">
                 <h2 className="text-2xl font-bold mb-4 flex items-center gap-3 text-card-foreground">
                   <Shield className="w-6 h-6 text-red-600" />
@@ -281,7 +277,7 @@ export default function TermsPage() {
                   </div>
                 </div>
               </CardContent>
-            </Card>
+            </Card> */}
           </div>
         </div>
           </motion.div>

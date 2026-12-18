@@ -431,7 +431,7 @@ export default function TicketDetailsPage() {
                 <div className="space-y-4 p-4 sm:p-6">
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div className="space-y-2">
-                      <p className="text-sm text-muted-foreground">{event.creator.fullName}</p>
+                      <p className="text-sm text-muted-foreground capitalize">{event.creator.fullName}</p>
                       <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{event.title}</h1>
                     </div>
                     <Badge variant="outline" className="w-fit rounded-full">
@@ -443,17 +443,17 @@ export default function TicketDetailsPage() {
                     {event.description ?? null}
                   </p>
 
-                  <div className="grid gap-3 sm:grid-cols-3">
-                    <div className="rounded-lg border border-border bg-background p-3">
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div className="rounded-lg bg-background p-3">
                       <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                        <CalendarDays className="h-4 w-4" />
+                        <CalendarDays className="h-4 w-4 text-red-500 " />
                         <span className="hidden lg:block">Date</span>
                       </div>
                       <p className="mt-2 text-sm font-medium">{formatDate(event.scheduledAt)}</p>
                     </div>
-                    <div className="rounded-lg border border-border bg-background p-3">
+                    <div className="rounded-lg  bg-background p-3">
                       <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                        <MapPin className="h-4 w-4" />
+                        <MapPin className="h-4 w-4 text-red-500" />
                         <span className="hidden lg:block">Location</span>
                       </div>
                       <p className="mt-2 text-sm font-medium">{formatLocation(event)}</p>
@@ -462,13 +462,9 @@ export default function TicketDetailsPage() {
                 </div>
               </div>
 
-              <div className="space-y-3">
-                <div className="flex items-center gap-2">
-                  <Ticket className="h-4 w-4 text-muted-foreground" />
-                  <h2 className="text-lg font-semibold">Ticket types</h2>
-                </div>
+              <div className="space-y-3 w-full">
 
-                <div className="grid gap-3 md:grid-cols-2">
+                <div className="grid w-full gap-3 md:grid-cols-2">
                   {event.tickets.map((ticket) => {
                     const selected = ticket.id === selectedTicketId
 
@@ -477,33 +473,32 @@ export default function TicketDetailsPage() {
                         key={ticket.id}
                         type="button"
                         onClick={() => setSelectedTicketId(ticket.id)}
-                        className={`rounded-lg border p-4 text-left transition-colors ${
+                        className={`rounded-lg border w-full p-4 text-left transition-colors ${
                           selected
-                            ? "border-primary bg-primary/10"
-                            : "border-border bg-card hover:border-primary/40"
+                            ? " bg-primary/10"
+                            : " bg-card hover:border-primary/40"
                         }`}
                       >
-                        <div className="flex items-start justify-between gap-3">
-                          <div>
-                            <div className="flex flex-wrap items-center gap-2">
-                              <h3 className="text-base font-medium">{ticket.ticketType}</h3>
-                              <Badge variant="outline" className="rounded-full">
+                        <div className="flex w-full items-start justify-between gap-3">
+                          <div className="flex min-w-0 flex-1 flex-col gap-1">
+                            <div className="flex w-full min-w-0 items-center justify-between gap-2">
+                              <h3 className="min-w-0 truncate text-base font-medium">{ticket.ticketType}</h3>
+                              <Badge variant="outline" className="shrink-0 rounded-full">
                                 {ticket.access === "VENUE" ? "Venue" : "Streaming"}
                               </Badge>
                             </div>
                             <p className="mt-1 text-sm text-muted-foreground">
-                              {ticket.description ?? "Ticket details not provided."}
+                              {ticket.description ?? null}
                             </p>
                           </div>
-                          {selected && <CheckCircle2 className="h-5 w-5 text-primary" />}
+                          {selected && <CheckCircle2 className="h-5 w-5 shrink-0 text-primary" />}
                         </div>
 
-                        <div className="mt-4 flex flex-wrap gap-2 text-sm text-muted-foreground">
+                        <div className="mt-4 flex w-full justify-between gap-2 text-sm text-muted-foreground">
                           <span className="inline-flex items-center gap-1">
-                            <CircleDollarSign className="h-4 w-4" />
                             {formatCurrency(ticket.price)}
                           </span>
-                          <span>{ticket.remaining} left</span>
+                          {/* <span>{ticket.remaining} left</span> */}
                           {ticket.isSoldOut && <span className="text-red-500">Sold out</span>}
                         </div>
                       </button>
@@ -514,11 +509,13 @@ export default function TicketDetailsPage() {
             </section>
 
             <aside className="space-y-4 lg:sticky lg:top-6 lg:self-start">
-              <div className="rounded-lg border border-border bg-card p-4">
-                <h2 className="text-lg font-semibold">Checkout</h2>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {selectedTicket ? selectedTicket.ticketType : "Select a ticket type"}
-                </p>
+              <div className="rounded-lg w-full border border-border bg-card p-4">
+                <div className="flex w-full items-center justify-between gap-3">
+                  <h2 className="shrink-0 text-lg font-semibold">Checkout</h2>
+                  <Badge variant="outline" className="shrink-0 rounded-full">
+                       {selectedTicket ? selectedTicket.ticketType : "Select a ticket type"}
+                  </Badge>
+                </div>
 
                 <div className="mt-4 space-y-3">
                   <div className="rounded-lg border border-border bg-background p-3">
@@ -601,7 +598,7 @@ export default function TicketDetailsPage() {
                     ) : selectedTicket?.price === 0 ? (
                       "Claim free ticket"
                     ) : (
-                      "Proceed to Paystack"
+                      "Proceed"
                     )}
                   </Button>
                 </div>
@@ -614,7 +611,7 @@ export default function TicketDetailsPage() {
                     <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
                       {selectedTicket.benefits.map((benefit) => (
                         <li key={benefit} className="flex items-start gap-2">
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 text-primary" />
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 text-red-500" />
                           <span>{benefit}</span>
                         </li>
                       ))}

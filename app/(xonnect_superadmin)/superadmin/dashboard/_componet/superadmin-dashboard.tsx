@@ -78,10 +78,10 @@ const SuperAdminDashboard = () => {
           {/* Header */}
           <div className="border-b border-border bg-transparent backdrop-blur-sm sticky p-4 top-0 z-10">
             <div className="flex items-center justify-between">
-              <div>
-                <h1 className="text-2xl font-bold">Super Admin Dashboard</h1>
-              </div>
 
+              <div>
+                f
+              </div>
               <div className="flex items-center space-x-4">
 
                 <div className="flex items-center space-x-4">
@@ -151,12 +151,13 @@ const SuperAdminDashboard = () => {
             </div>
 
             {/* Charts and Analytics */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            <div className="grid grid-cols-1 lg:grid-cols-1 gap-8 mb-8">
               {/* Revenue Overview */}
               <OverviewTab revenueData={revenueData || { total: 0, streams: 0, premiumVideos: 0, ads: 0, platformEarnings: 0, payoutEarnings: 0, growth: 0 }} loading={loading} />
 
-              {/* Revenue Trend Chart */}
-              <Card className="bg-card border border-border rounded-2xl p-6 hover:border-red-600/50 hover:shadow-lg hover:shadow-red-600/5 transition-all duration-300 text-foreground">
+
+               {/* Revenue Trend Chart */}
+              {/* <Card className="bg-card border border-border rounded-2xl p-6 hover:border-red-600/50 hover:shadow-lg hover:shadow-red-600/5 transition-all duration-300 text-foreground">
                 <CardHeader>
                   <CardTitle className="flex items-center">
                     <TrendingUp className="w-5 h-5 mr-2 text-green-500" />
@@ -190,10 +191,10 @@ const SuperAdminDashboard = () => {
                     </div>
                   )}
                 </CardContent>
-              </Card>
+              </Card> */}
 
-              {/* Top Creators Chart */}
-              <Card className="bg-card border border-border rounded-2xl p-6 hover:border-red-600/50 hover:shadow-lg hover:shadow-red-600/5 transition-all duration-300 text-foreground">
+
+              {/* <Card className="bg-card border border-border rounded-2xl p-6 hover:border-red-600/50 hover:shadow-lg hover:shadow-red-600/5 transition-all duration-300 text-foreground">
                 <CardHeader>
                   <CardTitle className="flex items-center">
                     <BarChart3 className="w-5 h-5 mr-2 text-red-500" />
@@ -203,7 +204,7 @@ const SuperAdminDashboard = () => {
                 <CardContent>
                   <BarChartComponent data={topCreatorsChartData} title="Top Creator Revenue" />
                 </CardContent>
-              </Card>
+              </Card> */}
             </div>
 
             {/* Bottom Section */}
@@ -216,7 +217,7 @@ const SuperAdminDashboard = () => {
                 <CardContent>
                   <div className="space-y-4">
                     {topCreators.map((creator, index) => (
-                      <div key={creator.name} className="flex items-center justify-between p-4 bg-muted rounded-lg">
+                      <div key={creator.name} className="flex items-center justify-between p-4 bg-background rounded-lg">
                         <div className="flex items-center space-x-3">
                           <img
                             src={creator.avatar || "/placeholder.svg"}
@@ -225,12 +226,12 @@ const SuperAdminDashboard = () => {
                           />
                           <div>
                             <p className="font-semibold">{creator.name}</p>
-                            <p className="text-sm text-muted-foreground">{creator.views} views</p>
+                            <p className="text-sm text-foreground">{creator.views} views</p>
                           </div>
                         </div>
                         <div className="text-right">
                           <p className="font-semibold text-green-500">{creator.revenue}</p>
-                          <p className="text-sm text-muted-foreground">{creator.growth}</p>
+                          <p className="text-sm text-foreground">{creator.growth}</p>
                         </div>
                       </div>
                     ))}
@@ -245,15 +246,15 @@ const SuperAdminDashboard = () => {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
-                    {recentActivities.length === 0 && !loading && <p className="text-sm text-muted-foreground">No recent activity</p>}
+                    {recentActivities.length === 0 && !loading && <p className="text-sm text-foreground">No recent activity</p>}
                     {recentActivities.map((activity, index) => (
-                      <div key={activity.id || index} className="flex items-start space-x-3 p-3 bg-muted rounded-lg">
+                      <div key={activity.id || index} className="flex items-start space-x-3 p-3 bg-background rounded-lg">
                         <div className="p-2 bg-red-600/20 rounded-lg">
                           <Bell className="w-4 h-4 text-red-400" />
                         </div>
                         <div className="flex-1">
                           <p className="text-sm">{activity.message}</p>
-                          <p className="text-xs text-muted-foreground mt-1">{activity.time}</p>
+                          <p className="text-xs text-foreground mt-1">{activity.time}</p>
                         </div>
                       </div>
                     ))}

@@ -19,14 +19,7 @@ const BlogPage = () => {
     if (!html) return ''
     return html.replace(/<[^>]*>/g, '').trim()
   }
-  const categories = [
-    { name: "All Posts", icon: Zap },
-    { name: "Creator Tips", icon: TrendingUp },
-    { name: "Technical", icon: Video },
-    { name: "Community", icon: Users },
-    { name: "Industry Insights", icon: TrendingUp },
-    { name: "Monetization", icon: TrendingUp },
-  ]
+  
 
   const [activeCategory, setActiveCategory] = useState("All Posts")
   const [posts, setPosts] = useState<BlogContent[]>(blogPosts)
@@ -109,36 +102,17 @@ const BlogPage = () => {
     : posts.filter(post => post.category === activeCategory)
 
   return (
-    <div className="min-h-screen w-full bg-background text-foreground overflow-x-hidden">
-     
-     <div className="max-w-[1480px] mx-auto">
+    <div className="min-h-screen mx-auto w-full bg-background text-foreground overflow-x-hidden">
 
       <HeroSection2
-            title="Read latest Blog News from Xonnect."
-            ICON={<BookAIcon className="w-5 h-5 text-red-600" />}
+            title="Read latest News from Xonnect."
             iconTitle="Our Blog"
         />
       
 
-        {/* <div className="flex flex-wrap gap-4 mb-12 justify-center">
-          {categories.map((cat) => (
-            <button
-              key={cat.name}
-              onClick={() => setActiveCategory(cat.name)}
-              className={`flex items-center space-x-2 px-4 py-2 rounded-full border transition-all ${
-                activeCategory === cat.name
-                ? "bg-red-500 border-red-500 text-white"
-                : "bg-card border-border hover:border-red-500/50"
-              }`}
-            >
-              <cat.icon className="w-4 h-4" />
-              <span className="text-sm font-medium">{cat.name}</span>
-            </button>
-          ))}
-        </div> */}
 
         {loading && posts.length === 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid py-20 px-4 sm:px-6 md:px-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[1,2,3].map((item) => (
               <div key={item} className="rounded-2xl border border-border p-6 animate-pulse">
                 <div className="h-52 bg-muted rounded-xl" />
@@ -150,13 +124,13 @@ const BlogPage = () => {
         )}
 
         {!loading && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid py-20 px-4 sm:px-6 md:px-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredPosts.map((post) => (
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 key={post.id}
-                className="bg-card border border-border rounded-2xl overflow-hidden hover:shadow-2xl hover:shadow-red-500/10 transition-all group"
+                className="bg-transparent border border-border rounded-2xl overflow-hidden hover:shadow-2xl hover:shadow-red-500/10 transition-all group"
               >
                 <Link href={`/blog/${post.slug}`} className="block relative h-52 overflow-hidden">
                   <Image
@@ -178,12 +152,9 @@ const BlogPage = () => {
                   <div className="flex items-center space-x-4 mb-4 text-xs text-muted-foreground">
                     <div className="flex items-center">
                       <Calendar className="w-3.5 h-3.5 mr-1.5 text-red-500" />
-                      {new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                      {new Date(post.publishedAt).toLocaleDateString('en-NG', { month: 'short', day: 'numeric', year: 'numeric' })}
                     </div>
-                    <div className="flex items-center">
-                      <Clock className="w-3.5 h-3.5 mr-1.5 text-red-500" />
-                      {post.readTime}
-                    </div>
+                    
                   </div>
 
                   <Link href={`/blog/${post.slug}`}>
@@ -230,11 +201,11 @@ const BlogPage = () => {
         )}
       
 
-      <div className="mt-20">
+      <div className="mt-4">
         <NewsLetterSection />
       </div>
       
-      </div>
+     
     </div>
   )
 }
